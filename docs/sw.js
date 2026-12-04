@@ -1,6 +1,6 @@
 // App-shell cache so the logger opens with no signal. Network first, so app updates
 // (and nothing about your plan, which always comes from the sheet API) show up right away.
-const CACHE = 'lifts-v3';
+const CACHE = 'lifts-v4';
 const SHELL = ['./', 'index.html', 'app.js', 'style.css', 'config.js', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
