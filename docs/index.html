@@ -7,39 +7,42 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lifts">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#D3D4CF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D2F">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Lifts</title>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header id="top">
-  <button class="icon" id="prev" aria-label="Previous session">‹</button>
-  <button id="titleBtn" aria-label="Choose session">
+  <button id="titleBtn" aria-label="Choose a session">
     <span id="tMain">Lifts</span>
     <span id="tSub"></span>
   </button>
-  <button class="icon" id="next" aria-label="Next session">›</button>
+  <button class="nav" id="prev" aria-label="Previous session">‹</button>
+  <button class="nav" id="next" aria-label="Next session">›</button>
 </header>
 <div id="statusbar">
-  <span id="status" class="pill">…</span>
-  <button id="refresh" class="pill btn" aria-label="Reload from sheet">↻ Sync</button>
+  <span id="progress"></span>
+  <span id="status"></span>
+  <button id="refresh" aria-label="Sync with the sheet">Sync</button>
 </div>
 <main id="main"></main>
 <div id="timer" hidden>
   <div id="timerFill"></div>
-  <span id="timerText">Rest</span>
+  <span id="timerText"></span>
   <span class="presets">
     <button data-rest="90">1:30</button><button data-rest="120">2:00</button><button data-rest="180">3:00</button>
   </span>
   <button id="timerClose" aria-label="Hide timer">✕</button>
 </div>
 <div id="sheet" hidden>
-  <div class="sheet-head"><b>Sessions</b><button id="sheetClose">Done</button></div>
+  <div class="sheet-head"><b>Sessions</b><button id="sheetClose">Close</button></div>
   <div id="sheetList"></div>
 </div>
 <div id="toast" hidden></div>
